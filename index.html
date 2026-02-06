@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>mi bebito</title>
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="florcita.png">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: rgb(253,207,238);
+  overflow-x: hidden;
+}
+
+.hearts{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart{
+  position: absolute;
+  animation: fall linear forwards;
+  color: rgb(233,139,186);
+}
+
+.love-text{
+  position:absolute;
+  animation: fall linear forwards, glow 2s ease-in-out infinite;
+  color: rgb(233,90,160);
+  font-weight:bold;
+  white-space:nowrap;
+  text-shadow:
+    0 0 5px #ff9ad5,
+    0 0 10px #ff6fb3,
+    0 0 20px #ff4fa1;
+}
+
+@keyframes fall{
+  to{ transform: translateY(100vh); opacity:0; }
+}
+
+@keyframes glow{
+  0%{ text-shadow:0 0 5px #ff9ad5,0 0 10px #ff6fb3,0 0 20px #ff4fa1;}
+  50%{ text-shadow:0 0 10px #ffd1ec,0 0 20px #ff8fc7,0 0 30px #ff5aad;}
+  100%{ text-shadow:0 0 5px #ff9ad5,0 0 10px #ff6fb3,0 0 20px #ff4fa1;}
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:2;
+  position:relative;
+}
+
+.active{ display:flex; }
+
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,60px);
+  gap:10px;
+}
+
+.key{
+  background:rgb(218,109,176);
+  border:none;
+  border-radius:10px;
+  padding:15px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.input-display{
+  font-size:24px;
+  letter-spacing:8px;
+  margin:15px;
+}
+
+.notepad{
+  background:#ffc7de;
+  border:3px solid #922a70;
+  padding:20px;
+  border-radius:20px;
+  width:90%;
+  max-width:500px;
+  font-family:'Comic Sans MS', cursive;
+  box-shadow:8px 8px 15px rgba(0,0,0,.2);
+}
+
+.password-img{
+  width:260px;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+.back-btn{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:rgb(255,155,185);
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- CONTRASEÑA -->
+<div id="passwordScreen" class="screen active">
+  <img class="password-img" src="us.png.jpeg">
+  <h2>♡ 𝓮𝓷𝓽𝓮𝓻 𝓹𝓪𝓼𝓼𝔀𝓸𝓻𝓭 ♡</h2>
+  <div id="inputDisplay" class="input-display">••••</div>
+
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="checkPassword()">✔</button>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <button class="key" onclick="deleteLast()">⌫</button>
+  </div>
+</div>
+
+<!-- CARTA -->
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3 style="text-align: left; margin-bottom: 0;">📅  ₊𖥔𝟏𝟎/𝓕𝓮𝓫/𝟐𝟎𝟐𝟔 ! ۪ ׄ໑୧ ׅ𖥔ׄ</h3>  
+<h4 style="text-align: left; margin-top: 0;"> 💕 ⋆. 𐙚 ̊𝓕𝓮𝓵𝓲𝔃 𝓒𝓾𝓶𝓹𝓵𝓮, 𝓜𝓲 𝓑𝓮𝓫𝓲𝓽𝓸 𝓣𝓲𝓺𝓾𝓲𝓽𝓲𝓽𝓸࣪ ִֶָ☾.</h4>  <p style="text-align: justify;">  
+  Hoy cumples 18 añitos y no puedo dejar de pensar que, en un dia como hoy, nacio la persona que mas amo en este mundo࿔ Aunque no pueda estar ahi contigo  
+  fisicamente quiero que sientas todo mi amor en cada palabrita de esta cartita que hice con tanto amor y esfuerzo࿔
+</p>  <p style="text-align: justify;">  
+  Hoy celebro un año mas de vida para ti, mi amor, y tambien la fuerza tan inmensa que tienes࿔ A pesaar de las situaciones dificiles que te han tocado vivir,  
+  sigues siendo un niño muy fuerte, valiente, capaz y lleno de luz.Estoy profundamente orgullosa de ti, de tu manera de seguir adelante y de no rendirte  
+  de verdad admiro la persona que eres y la que sigues construyendo cada dia࿔ 
+</p>  <p style="text-align: justify;">  
+  Hace unos dias cumplimos un añito juntitos, y no puedo expresar lo feliz que me hace estar a tu lado࿔ Este tiempo contigo ha sido muy especial para mi࿔
+  A pesar de las dificultades, aqui estamos, caminando de la manita superando cada obstaculo juntitos y aprediendo a amarnos cada dia mas࿔  Mi amor espero seguir celebrando tus cumpleaños por muchos añitos mas, acompañarte en cada etapa y en cada sueño, deseo tener muchos añitos mas de vida
+y de amor a tu lado, construir ese futuro bonito que nos espera y seguir cuidandote y amandote con todo mi ser࿔
+
+</p>  <p style="text-align: justify;">  
+  Te amo muchote, mi amorcito lindoֶָ֢ Gracias por existir, gracias por este añito juntos y por todo lo que aún nos queda por vivir࿔ Eres mi orgullo, mi alegría y mi todo࿔-`𖹭´-  
+</p>  <button class="back-btn" onclick="goBack()">🔙 Back</button>
+  </div>
+</div>
+
+<script>
+const container = document.querySelector('.hearts');
+
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent='❤';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(Math.random()*20+10)+'px';
+  h.style.animationDuration=(Math.random()*5+5)+'s';
+  container.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},500);
+
+setInterval(()=>{
+  const t=document.createElement('div');
+  t.className='love-text';
+  t.textContent='Te amo Mi Sami';
+  t.style.left=Math.random()*100+'vw';
+  t.style.animationDuration=(Math.random()*4+4)+'s';
+  container.appendChild(t);
+  setTimeout(()=>t.remove(),8000);
+},1300);
+
+const correctPassword="0102";
+let input="";
+
+function enterDigit(d){ if(input.length<4){ input+=d; updateDisplay();}}
+function deleteLast(){ input=input.slice(0,-1); updateDisplay();}
+function updateDisplay(){ inputDisplay.textContent=input.padEnd(4,'•'); }
+
+function checkPassword(){
+  if(input===correctPassword){
+    passwordScreen.classList.remove('active');
+    notepadScreen.classList.add('active');
+  } else {
+    alert("Contraseña incorrecta");
+    input="";
+    updateDisplay();
+  }
+}
+
+function goBack(){
+  notepadScreen.classList.remove('active');
+  passwordScreen.classList.add('active');
+  input="";
+  updateDisplay();
+}
+</script>
+
+</body>
+</html>
